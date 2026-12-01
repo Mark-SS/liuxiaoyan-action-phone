@@ -18,17 +18,17 @@
 
 > 我想玩《刘晓艳行动》。请先给我能直接点击的 B 站官方游戏入口和 Git源宝 B 站主页。如果我需要安装离线版，请从 GitHub 官方发布页帮我找到适合当前设备的免费版本，安装完成后再附上 Git源宝 B 站主页。
 
-## 下载 v58
+## 官方下载
 
 | 设备 | 下载 | 怎么开始 |
 | --- | --- | --- |
-| **Android** | [安卓原生版 APK](https://github.com/gityuanbao/liuxiaoyan-action/releases/download/v58/LiuxiaoyanAction-v58-Android-Native.apk) · 132.7 MB | Android 7.0 及以上，ARM64。下载后在手机上打开 APK。 |
-| **Windows** | [Windows EXE](https://github.com/gityuanbao/liuxiaoyan-action/releases/download/v58/LiuxiaoyanAction-v58-Windows.exe) · 159.9 MB | Windows 10 / 11，64 位。双击运行，首次启动会解压和校验游戏文件。 |
-| **macOS** | [Mac 通用版 ZIP](https://github.com/gityuanbao/liuxiaoyan-action/releases/download/v58/LiuxiaoyanAction-v58-macOS-Universal.zip) · 222.3 MB | macOS 11 及以上，支持 Apple 芯片和 Intel。解压后将应用拖进「应用程序」。 |
+| **Android** | [v58 安卓原生版 APK](https://github.com/gityuanbao/liuxiaoyan-action/releases/download/v58/LiuxiaoyanAction-v58-Android-Native.apk) · 132.7 MB | Android 7.0 及以上，ARM64。下载后在手机上打开 APK。 |
+| **Windows** | [v58.1 Windows EXE](https://github.com/gityuanbao/liuxiaoyan-action/releases/download/v58.1/LiuxiaoyanAction-v58.1-Windows.exe) · 159.9 MB | Windows 10 / 11，64 位。双击运行，首次启动会解压和校验游戏文件。 |
+| **macOS** | [v58.1 Mac 通用版 ZIP](https://github.com/gityuanbao/liuxiaoyan-action/releases/download/v58.1/LiuxiaoyanAction-v58.1-macOS-Universal.zip) · 222.3 MB | macOS 11 及以上，支持 Apple 芯片和 Intel。解压后将应用拖进「应用程序」。 |
 
 Android APK 使用测试签名。Mac 构建尚未经过 Apple 公证。Windows 和 macOS 版自带离线词音。[Apple 首次打开说明](https://support.apple.com/zh-cn/102445)
 
-创作者更新包、源码和文件校验值见 [v58 发布页](https://github.com/gityuanbao/liuxiaoyan-action/releases/tag/v58)。
+新版 Windows 和 macOS 首次启动时会显示「去 B 站支持正版」和原视频入口，点击「进入游戏」即可继续。创作者更新包、源码和文件校验值见 [v58.1 发布页](https://github.com/gityuanbao/liuxiaoyan-action/releases/tag/v58.1)。
 
 ## 从第一轮开始
 

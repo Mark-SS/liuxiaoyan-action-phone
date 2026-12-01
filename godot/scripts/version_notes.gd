@@ -1,7 +1,7 @@
 extends Control
 
 const T = preload("res://scripts/design_tokens.gd")
-const VERSION = "v59"
+const VERSION = "v58.1"
 const CHANGES = [
 	["官方发布入口", "桌面版首次启动时，可以打开 Git源宝 B 站主页和游戏原视频。点「进入游戏」即可开始。"],
 ]
