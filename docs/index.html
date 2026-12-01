@@ -11,7 +11,34 @@
 #status{min-height:1.6em;margin:5px 0 14px;font-variant-numeric:tabular-nums}.card button.primary{min-width:156px;min-height:42px}
 .card button.primary:disabled{opacity:.72}.card .small{margin-bottom:0}.card #error:empty{display:none}.card .landscape-start{margin:8px 0}
 @media(max-height:420px){.card{padding:12px 20px}.card h1{font-size:32px;margin:6px 0 2px}.card .books{margin:2px 0 10px}#status{margin-bottom:6px}}
-</style><link rel="icon" href="index.icon.png"></head><body><div id="viewport"><div id="syncbar"><span id="sync-status">本机存档</span><div class="actions"><button id="backup">备份</button><button id="fullscreen">全屏</button></div></div><div id="stage"><canvas id="canvas" width="1920" height="1080" tabindex="0">请使用支持 WebGL 2 的现代浏览器。</canvas></div></div><div id="rotate"><p>已显示横版画面 · 横置手机可放大操作区域</p><button id="landscape" class="primary">横屏全屏</button><p class="small">若未切换，请旋转手机并关闭方向锁定。</p></div><div id="loading"><div class="card"><div class="intro"><span class="insignia" aria-hidden="true">◢</span><span>学习行动</span></div><h1>刘晓艳行动</h1><p class="books">中考 · 高考 · 四级 · 六级 · 考研</p><progress id="progress" value="0" max="1"></progress><p id="status" role="status">正在准备游戏资源</p><button id="start" class="primary">进入行动</button><button id="loading-landscape" class="landscape-start">横屏全屏</button><p class="small">学习进度保存在当前浏览器，可在顶部备份。</p><p id="error" role="alert"></p></div></div><dialog id="backup-dialog"><strong>学习存档备份</strong><p>可下载文件；若 App 不支持下载，请复制下方全部文字保存。</p><textarea id="backup-text" readonly></textarea><button id="download-backup">下载 JSON</button><button id="close-backup">关闭</button></dialog><script>// Local diagnostics only: no uploads, user identifiers, words or save content.
+.launch-credit{margin:0 0 14px;padding:7px 12px;border-left:2px solid #4d765c;background:#14251b}
+.launch-credit p{margin:0;color:#d2e1d7;font-size:13px}
+.launch-links{display:flex;flex-wrap:wrap;column-gap:18px}
+.launch-links a{display:inline-flex;align-items:center;min-height:38px;color:#abffbf;font-size:14px;text-underline-offset:3px}
+.launch-links a:first-child{font-weight:700}
+.launch-links a:hover{color:#f1f5ed}
+.launch-links a:focus-visible{outline:2px solid #abffbf;outline-offset:2px}
+@media(max-height:420px){.launch-credit{margin-bottom:8px;padding-block:4px}.launch-links a{min-height:30px}}
+</style><link rel="icon" href="index.icon.png"></head><body><div id="viewport"><div id="syncbar"><span id="sync-status">本机存档</span><div class="actions"><button id="backup">备份</button><button id="fullscreen">全屏</button></div></div><div id="stage"><canvas id="canvas" width="1920" height="1080" tabindex="0">请使用支持 WebGL 2 的现代浏览器。</canvas></div></div><div id="rotate"><p>已显示横版画面 · 横置手机可放大操作区域</p><button id="landscape" class="primary">横屏全屏</button><p class="small">若未切换，请旋转手机并关闭方向锁定。</p></div>
+<div id="loading"><div class="card">
+  <div class="intro"><span class="insignia" aria-hidden="true">◢</span><span>学习行动</span></div>
+  <h1>刘晓艳行动</h1>
+  <p class="books">中考 · 高考 · 四级 · 六级 · 考研</p>
+  <div class="launch-credit">
+    <p>Git源宝团队制作，官方版本免费下载。</p>
+    <div class="launch-links">
+      <a href="https://space.bilibili.com/38061207" target="_blank" rel="noopener noreferrer">去 B 站支持正版</a>
+      <a href="https://www.bilibili.com/video/BV1bNsb6fENp/" target="_blank" rel="noopener noreferrer">看原版视频</a>
+    </div>
+  </div>
+  <progress id="progress" value="0" max="1"></progress>
+  <p id="status" role="status">正在准备游戏资源</p>
+  <button id="start" class="primary">进入行动</button>
+  <button id="loading-landscape" class="landscape-start">横屏全屏</button>
+  <p class="small">学习进度保存在当前浏览器，可在顶部备份。</p>
+  <p id="error" role="alert"></p>
+</div></div>
+<dialog id="backup-dialog"><strong>学习存档备份</strong><p>可下载文件；若 App 不支持下载，请复制下方全部文字保存。</p><textarea id="backup-text" readonly></textarea><button id="download-backup">下载 JSON</button><button id="close-backup">关闭</button></dialog><script>// Local diagnostics only: no uploads, user identifiers, words or save content.
 (()=>{
  const trace={timeOrigin:performance.timeOrigin,events:[],longTasks:[]};
  window.WordPerf=trace;

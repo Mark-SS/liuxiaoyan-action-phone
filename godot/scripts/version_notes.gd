@@ -1,11 +1,9 @@
 extends Control
 
 const T = preload("res://scripts/design_tokens.gd")
-const VERSION = "v58"
+const VERSION = "v59"
 const CHANGES = [
-	["词书导入", "支持 TXT、CSV、TSV 和 JSON。导入前可核对词条数量、重复项和释义。"],
-	["学习排行榜", "B 站 Toy 展示累计学习经验前十名。每天可膜拜一位榜上玩家，领取 10 哈弗币。"],
-	["训练复盘", "结算显示本轮单词和释义。答错过的词会重点标记，方便回顾。"],
+	["官方发布入口", "桌面版首次启动时，可以打开 Git源宝 B 站主页和游戏原视频。点「进入游戏」即可开始。"],
 ]
 
 var card: PanelContainer

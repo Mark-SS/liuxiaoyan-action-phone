@@ -3,8 +3,11 @@ extends Control
 # The logo remains one image while moving into the actual lobby header.
 const T = preload("res://scripts/design_tokens.gd")
 const MAIN_SCENE = "res://scenes/main.tscn"
+const BILIBILI_CHANNEL = "https://space.bilibili.com/38061207"
+const BILIBILI_VIDEO = "https://www.bilibili.com/video/BV1bNsb6fENp/"
 const MAX_PARALLEL = 4
 const BRIDGE_TIMEOUT = 25.0
+const DIRECT_START_FLAGS = ["--qa", "--smoke", "--voice-qa", "--audio-qa", "--study-qa", "--meme-qa", "--page-voice-qa"]
 var icon: Texture2D = preload("res://assets/branding/demulan-emblem-v17.png")
 var wordmark: Texture2D = preload("res://assets/branding/wordmark-v41.tres")
 var font: Font
@@ -57,13 +60,92 @@ func _ready() -> void:
 	font.fallbacks=[load("res://fonts/DejaVuSans.ttf")]
 	mono=load("res://fonts/SourceCodePro-Regular.ttf")
 	mono.fallbacks=[font]
+	config_path="user://qa-presentation.cfg" if OS.get_cmdline_user_args().has("--startup-qa") else "user://presentation.cfg"
+	var args := OS.get_cmdline_user_args()
+	var is_qa := args.has("--startup-qa") or args.has("--mobile-qa") or DIRECT_START_FLAGS.any(func(flag): return args.has(flag))
+	if not OS.has_feature("web") and DisplayServer.get_name() != "headless" and not is_qa:
+		var config := ConfigFile.new()
+		config.load(config_path)
+		if not config.get_value("startup", "official_notice_seen", false):
+			_show_official_start()
+			return
+	_start_game()
+
+func _show_official_start() -> void:
+	set_process(false)
+	set_process_input(false)
+	var screen := CenterContainer.new()
+	screen.name = "OfficialStart"
+	add_child(screen)
+	screen.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var theme_override := Theme.new()
+	theme_override.default_font = font
+	theme_override.default_font_size = T.FONT_LABEL
+	screen.theme = theme_override
+	var panel := PanelContainer.new()
+	var panel_style := T.style(T.PANEL, T.EDGE)
+	panel_style.content_margin_top = T.GUTTER
+	panel_style.content_margin_bottom = T.GUTTER
+	panel_style.content_margin_left = T.GUTTER
+	panel_style.content_margin_right = T.GUTTER
+	panel.add_theme_stylebox_override("panel", panel_style)
+	screen.add_child(panel)
+	var content := VBoxContainer.new()
+	content.add_theme_constant_override("separation", T.GAP)
+	panel.add_child(content)
+	var title := Label.new()
+	title.text = "刘晓艳行动"
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.add_theme_font_size_override("font_size", T.FONT_TITLE)
+	title.add_theme_color_override("font_color", T.TEXT)
+	content.add_child(title)
+	var credit := Label.new()
+	credit.text = "Git源宝团队制作\n官方版本免费下载"
+	credit.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	credit.add_theme_color_override("font_color", T.MUTED)
+	content.add_child(credit)
+	for entry in [["去 B 站支持正版", BILIBILI_CHANNEL], ["看 B 站原视频", BILIBILI_VIDEO]]:
+		var link := LinkButton.new()
+		link.text = entry[0]
+		link.uri = entry[1]
+		link.focus_mode = Control.FOCUS_ALL
+		link.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		link.custom_minimum_size.y = 40
+		link.add_theme_color_override("font_color", T.GREEN)
+		link.add_theme_color_override("font_focus_color", T.GREEN)
+		link.add_theme_color_override("font_hover_color", T.TEXT)
+		link.add_theme_stylebox_override("focus", T.style(Color.TRANSPARENT, T.GREEN, 2))
+		content.add_child(link)
+	var enter := Button.new()
+	enter.name = "EnterGame"
+	enter.text = "进入游戏"
+	enter.custom_minimum_size = Vector2(280, 54)
+	enter.add_theme_stylebox_override("normal", T.style(T.GREEN, T.GREEN))
+	enter.add_theme_stylebox_override("hover", T.style(T.TEXT, T.GREEN))
+	enter.add_theme_stylebox_override("pressed", T.style(T.TEXT, T.GREEN))
+	enter.add_theme_stylebox_override("focus", T.style(Color.TRANSPARENT, T.TEXT, 2))
+	for state in ["font_color", "font_focus_color", "font_hover_color", "font_pressed_color"]:
+		enter.add_theme_color_override(state, T.INK)
+	content.add_child(enter)
+	enter.pressed.connect(func():
+		var config := ConfigFile.new()
+		config.load(config_path)
+		config.set_value("startup", "official_notice_seen", true)
+		config.save(config_path)
+		screen.hide()
+		screen.queue_free()
+		_start_game()
+	)
+	enter.grab_focus()
+
+func _start_game() -> void:
 	# Existing focused checks continue to run the original scene directly.
 	if preload("res://scripts/mobile_ui.gd").phone_window(get_window()):
 		finished=true
 		game=load(MAIN_SCENE).instantiate();add_child(game)
 		set_process(false);set_process_input(false)
 		return
-	for flag in ["--qa","--smoke","--voice-qa","--audio-qa","--study-qa","--meme-qa","--page-voice-qa"]:
+	for flag in DIRECT_START_FLAGS:
 		if OS.get_cmdline_user_args().has(flag):
 			finished=true
 			game=load(MAIN_SCENE).instantiate()
@@ -71,6 +153,8 @@ func _ready() -> void:
 			set_process(false)
 			set_process_input(false)
 			return
+	set_process(true)
+	set_process_input(true)
 	texture_filter=CanvasItem.TEXTURE_FILTER_LINEAR
 	shield=Control.new()
 	shield.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -80,7 +164,6 @@ func _ready() -> void:
 	shield.gui_input.connect(func(event):
 		if event is InputEventMouseButton and event.pressed and event.button_index==MOUSE_BUTTON_LEFT: skip_requested=true)
 	var config=ConfigFile.new()
-	config_path="user://qa-presentation.cfg" if OS.get_cmdline_user_args().has("--startup-qa") else "user://presentation.cfg"
 	if config.load(config_path)==OK: effects_enabled=bool(config.get_value("audio","effects_enabled",true))
 	for i in 3:
 		var player=AudioStreamPlayer.new()
