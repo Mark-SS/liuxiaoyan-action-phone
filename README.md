@@ -6,7 +6,7 @@
 
 **《刘晓艳行动》由 Git源宝团队制作，官方版本免费下载。** 遇到收费代下载或转售安装包，请认准本页的官方入口。
 
-B 站 Toy 的基础词汇练习可以直接玩。新版 B 站 Toy（v75.1）上线后，已关注 Git源宝的玩家通过游戏内验证，就能解锁标准、精英和极限三档英语总监挑战。
+基础词汇练习可以直接玩。**Toy v75.1 包**在启动页提供 Git源宝主页直达链接。通过 B 站 Toy 的关注验证后，可解锁英语总监的标准、精英和极限三档挑战。
 
 ## 用豆包工作安装或打开游戏
 
@@ -30,7 +30,9 @@ B 站 Toy 的基础词汇练习可以直接玩。新版 B 站 Toy（v75.1）上�
 
 Android APK 使用测试签名。Mac 构建尚未经过 Apple 公证。Windows 和 macOS 版自带离线词音。[Apple 首次打开说明](https://support.apple.com/zh-cn/102445)
 
-新版 Windows 和 macOS 首次启动时会显示「去 B 站支持正版」和原视频入口，点击「进入游戏」即可继续。创作者更新包、源码和文件校验值见 [v58.1 发布页](https://github.com/gityuanbao/liuxiaoyan-action/releases/tag/v58.1)。
+Windows 和 macOS 版首次启动时会显示「去 B 站支持正版」和原视频入口，点击「进入游戏」即可继续。桌面版源码和文件校验值见 [v58.1 发布页](https://github.com/gityuanbao/liuxiaoyan-action/releases/tag/v58.1)。
+
+创作者可下载 [Toy v75.1 更新包和校验值](https://github.com/gityuanbao/liuxiaoyan-action/releases/tag/toy-v75.1)。在线游玩请使用页首的 B 站游戏入口，运行版本以 B 站现有发布为准。
 
 ## 从第一轮开始
 
