@@ -47,6 +47,8 @@ try {
     .replace(/"index\.pck":\d+/, '"index.pck":' + packed.length)
     .replaceAll('刘晓艳行动', () => appName)
     .replace('</head>', () => '<script>window.WordActionTitle=' + JSON.stringify(appName) + ';</script></head>')
+    .replace(/^  <div class="launch-credit">[\s\S]*?^  <\/div>\r?\n/m, '')
+    .replace(/^.*\.launch-(?:credit|links).*\r?\n/gm, '')
     .replace('中考 · 高考 · 四级 · 六级 · 考研', '小学 · 中考 · 高考 · 四级 · 六级 · 考研')
     .replace('保存在当前浏览器', '保存在当前设备')
     .replace('下载游戏资源 ', '读取游戏资源 ')
