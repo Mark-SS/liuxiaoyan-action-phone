@@ -20,6 +20,8 @@ const MINT=T.GREEN
 var draft_mode="choose_meaning"
 var start_pending=false
 var orientation_paused=false
+var primary_picker_open=false
+var primary_book="primary"
 
 static func phone_window(window) -> bool:
 	var sz:Vector2i=window.size
@@ -92,6 +94,9 @@ func build(h) -> void:
 	h.clear_ui()
 	if portrait:return
 	if not h.bridge or not h.bridge.ready_to_play:return
+	if primary_picker_open:
+		build_primary_picker(h)
+		return
 	var w=canvas.x;var ht=canvas.y
 	if h.page in ["battle","result"]:
 		button(h,"返回计划",Rect2(16,7,84,36),func():h.go("books"),false,false,"MobilePlan")
@@ -131,6 +136,27 @@ func book_rect(index:int,count:int) -> Rect2:
 	var r=plan_area();var width=(r.size.x-6*(count-1))/count
 	return Rect2(r.position.x+index*(width+6),86,width,62)
 
+static func is_primary_book(id:String) -> bool:
+	return id=="primary" or id.begins_with("primary-")
+
+func plan_books(h) -> Array:
+	return h.data.books.filter(func(book):return not is_primary_book(book.id) or book.id==primary_book)
+
+func build_primary_picker(h) -> void:
+	button(h,"返回计划",Rect2(16,7,84,36),func():primary_picker_open=false;h.rebuild(),false,false,"ClosePrimaryBooks")
+	var books:Array=h.data.books.filter(func(book):return is_primary_book(book.id))
+	var width=(canvas.x-64)/4
+	for i in books.size():
+		var book=books[i]
+		var cell=Rect2(24+(i%4)*width,94+floori(i/4.0)*67,width-8,56)
+		button(h,"%s  ·  %d 词" % [book.name,book.count],cell,func():
+			primary_book=book.id
+			draft_book=book.id
+			primary_picker_open=false
+			h.bridge.request("book_select",{"id":book.id})
+			h.rebuild()
+		,draft_book==book.id,false,"MobileBook_"+book.id)
+
 func build_plan(h) -> void:
 	var w=canvas.x;var ht=canvas.y
 	if draft_book.is_empty():
@@ -138,14 +164,20 @@ func build_plan(h) -> void:
 		draft_difficulty=h.data.study.settings.get("difficulty","all")
 		var previous=h.data.study.settings.get("mobileAnswerMode",h.data.study.settings.get("answerMode","choose_meaning"))
 		draft_mode=previous if previous in PHONE_MODES else "choose_meaning"
+		if is_primary_book(draft_book):primary_book=draft_book
 	var r=plan_area();var x=r.position.x;var area=r.size.x
 	var active=not h.state().is_empty() and h.state().get("outcome")==null
 	button(h,"自定义词书",Rect2(r.end.x-110,52,110,30),func():h.custom_book_ui.open(h),false,active or start_pending,"EditCustomBook").add_theme_font_size_override("font_size",14)
 	var available=0
-	for i in h.data.books.size():
-		var id=h.data.books[i].id
-		if id==draft_book:available=CUSTOM.count(h.data.books[i],draft_difficulty)
-		var card=button(h,"",book_rect(i,h.data.books.size()),func():draft_book=id;h.rebuild(),draft_book==id,start_pending,"MobileBook_"+id)
+	var books=plan_books(h)
+	for i in books.size():
+		var id=books[i].id
+		var primary=is_primary_book(id)
+		if primary:
+			var title="小学词库" if id=="primary" else books[i].name
+			button(h,title+"  ›",Rect2(r.end.x-226,52,108,30),func():primary_picker_open=true;h.rebuild(),draft_book==id,active or start_pending,"OpenPrimaryBooks").add_theme_font_size_override("font_size",14)
+		if id==draft_book:available=CUSTOM.count(books[i],draft_difficulty)
+		var card=button(h,"",book_rect(i,books.size()),func():draft_book=id;h.rebuild(),draft_book==id,start_pending,"MobileBook_"+id)
 		card.add_theme_stylebox_override("normal",T.style(Color.TRANSPARENT,T.GREEN if draft_book==id else T.EDGE))
 		card.add_theme_stylebox_override("hover",T.style(Color(T.GREEN,0.05),T.GREEN))
 	for i in CUSTOM.LEVELS.size():
@@ -315,6 +347,10 @@ func draw(h) -> void:
 		if h.textures.has("brand_icon"):h.draw_texture_rect(h.textures.brand_icon,Rect2(20,9,30,30),false)
 		if h.textures.has("brand_wordmark"):h.draw_texture_rect(h.textures.brand_wordmark,Rect2(58,17,112,22),false)
 	if not h.bridge or not h.bridge.ready_to_play:label(h,"正在整备学习计划…",Rect2(24,130,w-48,80),22);return
+	if primary_picker_open:
+		h.panel(Rect2(16,56,w-32,313),T.SURFACE,T.EDGE)
+		h.text_at("选择小学英语词库",24,82,20,T.TEXT)
+		return
 	if h.page!="battle":
 		h.CurrencyUI.amount(h,int(h.data.recruitment.coins),Vector2(w-175,31),13,T.TEXT,false,17)
 	else:
@@ -376,13 +412,14 @@ func draw_plan(h) -> void:
 	h.bar(Rect2(28,372,x-58,3),h.data.study.today.count,draft_goal,MINT)
 	h.panel(Rect2(x-12,58,area+24,328),T.SURFACE,T.EDGE)
 	h.text_at("选择词书",x,77,17,T.TEXT)
-	for i in h.data.books.size():
-		var book=h.data.books[i];var card=book_rect(i,h.data.books.size());var chosen=book.id==draft_book
+	var books=plan_books(h)
+	for i in books.size():
+		var book=books[i];var card=book_rect(i,books.size());var chosen=book.id==draft_book
 		var texture=h.textures["scene_"+BOOK_MAPS.get(book.id,"dam")]
 		h.image_cover(texture,card,Color.WHITE if chosen else Color(0.64,0.69,0.65))
 		h.draw_rect(Rect2(card.position+Vector2(0,19),card.size-Vector2(0,19)),Color(T.INK,0.84))
 		if chosen:h.draw_rect(Rect2(card.position,Vector2(3,card.size.y)),MINT)
-		h.text_at(BOOK_LABELS.get(book.id,book.name),card.position.x+6,card.position.y+38,18,T.TEXT,card.size.x-10)
+		h.text_at("小学" if is_primary_book(book.id) else BOOK_LABELS.get(book.id,book.name),card.position.x+6,card.position.y+38,18,T.TEXT,card.size.x-10)
 		h.text_at("%d 词" % CUSTOM.count(book,draft_difficulty),card.position.x+6,card.position.y+55,13,MINT if chosen else T.MUTED,card.size.x-10)
 	h.text_at("训练方式",x,200,13,T.MUTED)
 	h.text_at("每轮词数",x,270,15,T.TEXT)

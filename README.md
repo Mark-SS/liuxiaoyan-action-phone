@@ -88,6 +88,19 @@ JSON 可用词条数组，例如 `[{"word":"apple","meaning":"苹果"}]`。纯�
 
 ## 源码与开发
 
+### iOS 版
+
+iOS App 内置仓库的 Godot 游戏，可离线进入横屏学习中心、训练和结算，也可查看干员与成长。打开「小学词库」可选 545 个词的总库，或单独练校园文具、动物朋友、天气自然等 12 个主题。原有 5 本考试词书和自定义词书可继续选择。进度保存在此 App，单词发音使用 iOS 系统语音。
+
+构建环境需要 Xcode、Node.js 22.18 或更高版本和 Godot 4.5.1 标准版。在仓库根目录准备资源：
+
+```bash
+npm ci --prefix web
+node ios/prepare-game.mjs
+```
+
+Godot 安装在其他位置时，用 `GODOT` 环境变量指向其可执行文件。然后用 Xcode 打开 `ios/WordAction.xcodeproj`，选择 `WordAction` scheme 和 iPhone 模拟器运行。真机需在 Signing & Capabilities 选择开发团队，系统版本需为 iOS 17 或更高。
+
 <details>
 <summary>运行 Godot 工程或本地预览网页</summary>
 

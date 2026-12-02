@@ -1,5 +1,5 @@
 import {Session} from '../godot/bridge/session.mjs';
-import {exportSave,selectPlayer} from './storage.mjs';
+import {existsSync,exportSave,selectPlayer} from './storage.mjs';
 import {startSavedPlan} from '../godot/bridge/plan-start.mjs';
 import {isMobileLayout,stageMetrics} from './layout.mjs';
 import './speech.mjs';
@@ -7,7 +7,10 @@ import './speech.mjs';
 let session;
 const ready=Promise.resolve().then(()=>{
   selectPlayer(null);
-  session=new Session('/learning.json',{drawOnly:true});
+  const file='/learning.json';
+  const hasPlan=existsSync(file+'.study.json')||existsSync(file+'.books.json');
+  session=new Session(file,{drawOnly:true});
+  if(WORD_ACTION_IOS&&!hasPlan)session.selectBook('primary');
 });
 ready.catch(error=>{window.WordGameError='无法读取学习存档：'+error.message;});
 
