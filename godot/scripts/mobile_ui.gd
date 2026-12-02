@@ -345,7 +345,10 @@ func draw(h) -> void:
 		h.text_at("学习行动" if h.page=="battle" else "行动结算",116,31,17,T.TEXT)
 	else:
 		if h.textures.has("brand_icon"):h.draw_texture_rect(h.textures.brand_icon,Rect2(20,9,30,30),false)
-		if h.textures.has("brand_wordmark"):h.draw_texture_rect(h.textures.brand_wordmark,Rect2(58,17,112,22),false)
+		if not h.app_title.is_empty():
+			h.text_at(h.app_title,58,33,18,T.TEXT,112)
+		elif h.textures.has("brand_wordmark"):
+			h.draw_texture_rect(h.textures.brand_wordmark,Rect2(58,17,112,22),false)
 	if not h.bridge or not h.bridge.ready_to_play:label(h,"正在整备学习计划…",Rect2(24,130,w-48,80),22);return
 	if primary_picker_open:
 		h.panel(Rect2(16,56,w-32,313),T.SURFACE,T.EDGE)

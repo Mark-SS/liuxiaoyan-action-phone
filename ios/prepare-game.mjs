@@ -10,6 +10,9 @@ const ios = path.dirname(fileURLToPath(import.meta.url));
 const root = path.dirname(ios);
 const docs = path.join(root, 'docs');
 const godot = process.env.GODOT || '/Applications/Godot.app/Contents/MacOS/Godot';
+const config = readFileSync(path.join(ios, 'WordAction.xcconfig'), 'utf8');
+const appName = config.match(/^INFOPLIST_KEY_CFBundleDisplayName[ \t]*=[ \t]*(.+)$/m)?.[1].trim();
+if (!appName) throw Error('请在 WordAction.xcconfig 中设置 App 显示名称。');
 const stage = mkdtempSync(path.join(ios, '.game-assets-'));
 const work = mkdtempSync(path.join(tmpdir(), 'wordaction-export-'));
 
@@ -42,6 +45,8 @@ try {
 
   html = html.replace(manifestPattern, 'window.WordAssetManifest=' + JSON.stringify(manifest) + ';')
     .replace(/"index\.pck":\d+/, '"index.pck":' + packed.length)
+    .replaceAll('刘晓艳行动', () => appName)
+    .replace('</head>', () => '<script>window.WordActionTitle=' + JSON.stringify(appName) + ';</script></head>')
     .replace('中考 · 高考 · 四级 · 六级 · 考研', '小学 · 中考 · 高考 · 四级 · 六级 · 考研')
     .replace('保存在当前浏览器', '保存在当前设备')
     .replace('下载游戏资源 ', '读取游戏资源 ')

@@ -154,12 +154,13 @@ private final class GameCoordinator: NSObject, WKNavigationDelegate, WKScriptMes
     }
 
     private func displayError(_ text: String, in web: WKWebView, canReload: Bool = false) {
+        let title = Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String ?? "学习行动"
         let reload = canReload ? "<p><a href='\(GameAssetServer.entry.absoluteString)'>重新进入行动</a></p>" : ""
         web.loadHTMLString("""
             <!doctype html><html lang="zh-CN"><meta charset="utf-8">
             <meta name="viewport" content="width=device-width, initial-scale=1">
             <body style="background:#090e0d;color:#f1f5ed;font:18px system-ui;padding:40px">
-            <h1>刘晓艳行动</h1><p>\(text)</p>\(reload)</body></html>
+            <h1>\(title)</h1><p>\(text)</p>\(reload)</body></html>
             """, baseURL: nil)
     }
 }

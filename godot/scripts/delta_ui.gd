@@ -87,6 +87,7 @@ var artwork_pending=false
 var artwork_attempts=0
 var artwork_retry_at=0
 var web_interactive_reported=false
+var app_title=""
 var battle_audio: BattleAudio
 var low_health_clock = 0.0
 var result_meme: ResultMeme
@@ -99,6 +100,7 @@ var battle_controls_stamp:Array=[]
 
 func _ready() -> void:
 	if OS.has_feature("web"):
+		app_title=str(JavaScriptBridge.eval("window.WordActionTitle || ''"))
 		artwork_api=JavaScriptBridge.get_interface("WordOperatorArt")
 		if artwork_api:
 			artwork_callback=JavaScriptBridge.create_callback(_receive_operator_art)
